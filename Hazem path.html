@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المسار المعرفي لحازم حمدي</title>
+    <style>
+        :root { --primary: #1e3a5f; --accent: #c9a66b; --success: #28a745; --danger: #dc3545; --bg: #f8f9fa; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #e9ecef; color: #333; display: flex; justify-content: center; padding: 15px; margin: 0; }
+        #game-container { background: #fff; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 100%; max-width: 650px; }
+        
+        #start-screen { text-align: center; display: block; }
+        input[type="text"] { width: 85%; padding: 12px; margin: 20px 0; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; text-align: center; }
+        
+        #quiz-body, #result-area { display: none; }
+        
+        h1 { color: var(--primary); text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; font-size: 1.4rem; }
+        #timer-display { text-align: left; font-weight: bold; color: var(--danger); margin-bottom: 10px; }
+        .question { font-size: 1.2rem; margin: 20px 0; font-weight: bold; color: var(--primary); line-height: 1.6; }
+        .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        button { padding: 12px; border: 2px solid #ddd; border-radius: 8px; background: #fff; cursor: pointer; transition: 0.2s; font-size: 1.1rem; text-align: right; }
+        
+        button.correct-flash { background: var(--success) !important; color: white; border-color: var(--success); }
+        button.wrong-flash { background: var(--danger) !important; color: white; border-color: var(--danger); }
+        
+        .stat-box { background: var(--primary); color: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center; }
+        .correction-card { border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 15px; background: #fff9f0; text-align: right; }
+        .source-tag { display: block; margin-top: 10px; font-size: 0.85rem; color: #666; font-style: italic; border-top: 1px solid #eee; padding-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <h1>🧭 المسار المعرفي لحازم حمدي</h1>
+
+    <div id="start-screen">
+        <p>مرحباً بك في تحدي الـ 50 سؤالاً المعرفي</p>
+        <input type="text" id="user-name" placeholder="أدخل اسمك الكريم هنا">
+        <button onclick="startGame()" style="background: var(--primary); color: white; width: 90%; padding: 15px;">ابدأ التحدي</button>
+    </div>
+
+    <div id="quiz-body">
+        <div id="timer-display">المتسابق: <span id="display-name"></span> | الوقت: <span id="seconds">15</span></div>
+        <div id="category-label" style="font-size: 0.85rem; color: var(--accent); font-weight: bold;"></div>
+        <div class="question" id="question-text"></div>
+        <div class="options" id="options-container"></div>
+    </div>
+
+    <div id="result-area">
+        <div class="stat-box">
+            <h3 id="congrats-text"></h3>
+            <p>النتيجة النهائية: <span id="final-score"></span></p>
+            <p>إجمالي الوقت: <span id="total-time-spent"></span> ثانية</p>
+        </div>
+        
+        <h3 style="margin-top: 20px;">مراجعة الأخطاء والمصادر الموثقة:</h3>
+        <div id="corrections-list"></div>
+        <button onclick="location.reload()" style="width:100%; background: var(--primary); color:white; padding: 15px; border-radius: 8px;">إعادة الاختبار</button>
+    </div>
+</div>
+
+<script>
+    let playerName = "";
+    const rawQuestions = [
+        { q: "من هو الصحابي الذي تستحي منه الملائكة؟", options: ["عثمان بن عفان", "أبو بكر الصديق", "عمر بن الخطاب", "علي بن أبي طالب"], correct: "عثمان بن عفان", category: "سير الصحابة", info: "قال النبي ﷺ: ألا أستحي من رجل تستحي منه الملائكة.", source: "صحيح مسلم" },
+        { q: "من هو الصحابي الذي لُقب بـ 'ذو النورين'؟", options: ["عمر بن الخطاب", "عثمان بن عفان", "أبو هريرة", "زيد بن ثابت"], correct: "عثمان بن عفان", category: "سير الصحابة", info: "لأنه تزوج ابنتي الرسول ﷺ رقية ثم أم كلثوم.", source: "تاريخ الخلفاء" },
+        { q: "من هو أول سفير في الإسلام؟", options: ["جعفر بن أبي طالب", "مصعب بن عمير", "عمر بن العاص", "خالد بن الوليد"], correct: "مصعب بن عمير", category: "سير الصحابة", info: "أرسله النبي ﷺ للمدينة بعد بيعة العقبة الأولى.", source: "السيرة النبوية - ابن هشام" },
+        { q: "صحابي اهتز لوفاته عرش الرحمن؟", options: ["حمزة بن عبد المطلب", "سعد بن معاذ", "سعد بن عبادة", "معاذ بن جبل"], correct: "سعد بن معاذ", category:
